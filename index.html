@@ -1,199 +1,115 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Bootstrap</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/index.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Виправлення англійської розкладки на українську. Вставте текст — результат автоматично скопіюється.">
+<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141d" media="(prefers-color-scheme: dark)">
+<title>Text Transformer — виправлення розкладки</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%232e60d8'/%3E%3Cpath d='M15 24h34l-8-8m8 24H15l8 8' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fb;--paper:#fff;--ink:#192335;--muted:#657187;--line:#dce3ee;--accent:#285bcf;--accent-soft:#edf3ff;--accent-line:#b6caff;--good:#16724c;--good-bg:#e8f7ef;--shadow:0 12px 45px #233b6810;--radius:20px}
+@media(prefers-color-scheme:dark){:root{--bg:#10141d;--paper:#181f2c;--ink:#e9eef9;--muted:#a1aec2;--line:#303b4e;--accent:#9db9ff;--accent-soft:#202f4d;--accent-line:#536eae;--good:#8ce0af;--good-bg:#1a362b;--shadow:0 12px 45px #0003}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;display:flex;flex-direction:column;align-items:center}button,textarea,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{opacity:.45;cursor:default}svg{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}a{color:var(--muted);text-decoration:none}a:hover{color:var(--accent)}
+.shell{width:min(100% - 40px,780px);margin:auto;padding:40px 0 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px}.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:750;letter-spacing:-.02em}.logo{width:37px;height:37px;border-radius:12px;background:#2e60d8;color:white;display:grid;place-items:center;box-shadow:0 4px 10px #285bcf35}.logo svg{width:23px;height:23px}.github{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600}.github svg{width:17px;height:17px}.intro{text-align:center;margin:0 0 44px}.eyebrow{display:inline-flex;gap:9px;align-items:center;font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--accent);margin-bottom:8px}.dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}h1{font-size:clamp(28px,5.6vw,46px);letter-spacing:-.055em;line-height:1.15;margin:0 0 12px;font-weight:780}.intro p{margin:0;color:var(--muted);font-size:15px}.workspace{position:relative}.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);box-shadow:var(--shadow);overflow:visible;position:relative}.panel:focus-within{border-color:var(--accent-line)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 19px 11px}.language{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.tag{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:3px 7px;background:var(--bg)}.output .tag{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}.tools{display:flex;align-items:center;gap:6px}.action{display:flex;align-items:center;gap:7px;border:0;border-radius:9px;padding:7px 9px;background:transparent;color:var(--muted);font-size:12px;font-weight:650;white-space:nowrap}.action:not(:disabled):hover{background:var(--bg);color:var(--ink)}.action svg{width:16px;height:16px}.field-wrap{padding:0 19px}textarea{display:block;width:100%;resize:vertical;min-height:112px;height:132px;max-height:65vh;border:0;outline:0;background:transparent;color:var(--ink);padding:12px 0 8px;font-size:clamp(17px,3.2vw,21px);line-height:1.55;letter-spacing:-.025em}textarea::placeholder{color:var(--muted);opacity:.76}textarea[readonly]{color:var(--ink)}.panel-foot{padding:10px 19px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}.hint{display:flex;align-items:center;gap:5px}.hint svg{width:14px;height:14px}.count{white-space:nowrap;font-variant-numeric:tabular-nums}.paste-tip{position:absolute;z-index:2;right:21px;top:-40px;display:flex;align-items:center;gap:9px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);border-radius:10px;padding:6px 10px;box-shadow:0 4px 14px #285bcf12;pointer-events:none;animation:float 2s ease-in-out infinite;transition:opacity .2s,visibility .2s;font-size:12px;font-weight:650}.paste-tip::after{content:"";position:absolute;width:9px;height:9px;background:var(--accent-soft);border-right:1px solid var(--accent-line);border-bottom:1px solid var(--accent-line);transform:rotate(45deg);bottom:-5px;right:21px}.paste-tip.hidden{opacity:0;visibility:hidden}.paste-tip svg{width:14px;height:14px}kbd{display:inline-block;font:650 12px system-ui,sans-serif;border:1px solid var(--accent-line);background:var(--paper);border-radius:5px;padding:1px 5px;box-shadow:0 1px 0 var(--accent-line)}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.connector{height:35px;display:flex;align-items:center;justify-content:center;position:relative}.connector:before{content:"";position:absolute;height:100%;width:1px;background:var(--line)}.arrow{position:relative;display:grid;place-items:center;background:var(--bg);color:var(--accent);width:29px;height:29px;border:1px solid var(--line);border-radius:50%}.arrow svg{width:15px;height:15px}.copy{background:var(--accent-soft);color:var(--accent);padding:8px 12px}.copy:not(:disabled):hover{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-line)}.copy.copied{background:var(--good-bg);color:var(--good)}.status{display:flex;align-items:center;gap:7px;min-height:22px;font-size:12px}.status[data-state=success]{color:var(--good);font-weight:650}.status[data-state=warning]{color:var(--ink)}.status svg{width:15px;height:15px}.status .check{display:none}.status[data-state=success] .check{display:block}.status[data-state=success] .waiting{display:none}.settings{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;color:var(--muted);font-size:12px;flex-wrap:wrap}.switch{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-weight:650}.switch input{appearance:none;width:34px;height:19px;border-radius:99px;background:var(--line);position:relative;margin:0;cursor:pointer;transition:background .2s}.switch input:before{content:"";position:absolute;left:3px;top:3px;width:13px;height:13px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003;transition:transform .2s}.switch input:checked{background:#3766db}.switch input:checked:before{transform:translateX(15px)}.privacy{display:flex;align-items:center;gap:5px}.privacy svg{width:14px;height:14px}.footer{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin-top:38px}.flag{display:inline-block;width:14px;height:10px;border-radius:2px;background:linear-gradient(#1768df 50%,#ffcf42 50%)}.mobile-tip{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:540px){.shell{width:calc(100% - 28px);padding:24px 0 20px}.top{margin-bottom:30px}.intro{margin-bottom:44px}.intro p{font-size:13px}.panel-head{padding:12px 12px 8px}.field-wrap{padding:0 13px}.panel-foot{padding:8px 13px 11px}.language{gap:7px;font-size:13px}.action{padding:7px}.copy{padding:8px 9px}.paste-tip{right:12px}.settings{gap:10px}.footer{margin-top:26px}textarea{height:120px}.desktop-tip{display:none}.mobile-tip{display:inline}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-
-    <header class="container">
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <a class="navbar-brand" href="#">Vydelka</a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbar">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item active">
-                        <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#products">Products</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#cart">Cart</a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-        <div id="carouselProducts" class="carousel slide" data-ride="carousel">
-            <ol class="carousel-indicators">
-                <li data-target="#carouselProducts" data-slide-to="0" class="active"></li>
-                <li data-target="#carouselProducts" data-slide-to="1"></li>
-                <li data-target="#carouselProducts" data-slide-to="2"></li>
-                <li data-target="#carouselProducts" data-slide-to="3"></li>
-            </ol>
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img src="img/cybertruck.jfif" class="d-block w-100" alt="Cybertruck">
-                </div>
-                <div class="carousel-item">
-                    <img src="img/tesla-s.jfif" class="d-block w-100" alt="Tesla S">
-                </div>
-                <div class="carousel-item">
-                    <img src="img/tesla-x.jpg" class="d-block w-100" alt="Tesla X">
-                </div>
-                <div class="carousel-item">
-                    <img src="img/tesla-x.jpg" class="d-block w-100" alt="Tesla X">
-                </div>
-            </div>
-            <a class="carousel-control-prev" href="#carouselProducts" role="button" data-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="sr-only">Previous</span>
-            </a>
-            <a class="carousel-control-next" href="#carouselProducts" role="button" data-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="sr-only">Next</span>
-            </a>
-        </div>
-    </header>
-
-    <main class="container">
-        <h2>Products</h2>
-        <div class="row">
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary" data-toggle="modal" data-target="#modalInfo">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>
-            <div class="card col-12 col-sm-6 col-md-4 col-lg-3">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                    <a href="#" class="btn btn-primary">Buy</a>
-                </div>
-            </div>            
-        </div>
-    </main>
-
-
-    <!-- Modal Buy -->
-    <div class="modal fade" id="modalInfo" tabindex="-1" role="dialog" aria-labelledby="modalInfoLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalInfoLabel">Product Info</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <img src="img/cybertruck.jfif" class="card-img-top" alt="Cybertruck">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Buy</button>
-            </div>
-            </div>
-        </div>
-    </div>
-
-
-    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+<main class="shell">
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></span>Text Transformer</div><a class="github" href="https://github.com/leon61ukr/text-transformer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.4a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3S17.6 3.2 15 4.8a12.6 12.6 0 0 0-6 0C6.4 3.2 5.4 3.5 5.4 3.5a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 10.1c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V22"/></svg>GitHub</a></header>
+<section class="intro"><div class="eyebrow"><span class="dot"></span> EN → UA</div><h1>Не та розкладка?</h1><p>Вставте текст. Решта — автоматично.</p></section>
+<section class="workspace" aria-label="Конвертер розкладки">
+<div class="panel source">
+<div class="paste-tip" id="pasteTip" aria-hidden="true"><span class="desktop-tip"><kbd id="modifier">Ctrl</kbd> + <kbd>V</kbd></span><span class="mobile-tip">Вставте текст</span><svg viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></div>
+<div class="panel-head"><label class="language" for="source"><span class="tag">EN</span> Неправильна розкладка</label><div class="tools"><button class="action" id="clear" type="button" disabled title="Очистити обидва поля"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Очистити</button></div></div>
+<div class="field-wrap"><textarea id="source" autofocus placeholder="Afffffr? z pyjde pf,ed hjprkflre gthtrk.xbnb" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="sourceHint"></textarea></div>
+<div class="panel-foot"><span id="sourceHint" class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9h.01M11 9h.01M15 9h.01M19 9h.01M7 13h.01M11 13h.01M15 13h.01M7 16h10"/></svg>Вставте або введіть текст</span><span class="count" id="sourceCount">0 симв.</span></div>
+</div>
+<div class="connector" aria-hidden="true"><span class="arrow"><svg viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span></div>
+<div class="panel output"><div class="panel-head"><label for="result" class="language"><span class="tag">UA</span> Українська розкладка</label><button type="button" class="action copy" id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="copyLabel">Копіювати</span></button></div>
+<div class="field-wrap"><textarea id="result" readonly placeholder="Фааааак, я знову забув розкладку переключити" spellcheck="false"></textarea></div>
+<div class="panel-foot"><div class="status" id="status" data-state="idle"><svg class="waiting" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span id="statusText" role="status" aria-live="polite">Очікування тексту</span></div><span class="count" id="resultCount">0 симв.</span></div></div>
+<div class="settings"><label class="switch"><input type="checkbox" id="autoCopy" role="switch" checked> Автокопіювання</label><span class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Текст не залишає ваш браузер</span></div>
+</section>
+<footer class="footer"><span class="flag" aria-hidden="true"></span> Зроблено для української розкладки <span>·</span> v1.0</footer>
+<noscript>Для конвертації тексту необхідно увімкнути JavaScript.</noscript>
+</main>
+<script>
+'use strict';
+// Windows Ukrainian (Enhanced), US QWERTY. The ISO-only ґ key cannot be
+// distinguished from the ordinary backslash in already-typed US text.
+const enRows = ['qwertyuiop[]', "asdfghjkl;'", 'zxcvbnm,./'];
+const ukRows = ['йцукенгшщзхї', 'фівапролджє', 'ячсмитьбю.'];
+const map = Object.create(null);
+for (let row=0; row<enRows.length; row++) {
+  for (let i=0; i<enRows[row].length; i++) {
+    const en=enRows[row][i], uk=ukRows[row][i];
+    map[en]=uk;
+    if (/[a-z]/.test(en)) map[en.toUpperCase()]=uk.toUpperCase();
+  }
+}
+Object.assign(map, {'{':'Х','}':'Ї',':':'Ж','"':'Є','<':'Б','>':'Ю','?':',','`':"'",'~':'₴','@':'"','#':'№','$':';','^':':','&':'?','|':'/'});
+function convert(text) {return Array.from(text, ch=>map[ch]??ch).join('');}
+const $=id=>document.getElementById(id);
+const source=$('source'), result=$('result'), copy=$('copy'), clear=$('clear'), auto=$('autoCopy');
+const status=$('status'), statusText=$('statusText'), copyLabel=$('copyLabel');
+let revision=0, timer=0, composing=false;
+let copyQueue=Promise.resolve(), pending=0;
+if (/Mac|iPhone|iPad/.test(navigator.platform||'')) $('modifier').textContent='⌘';
+function setStatus(state,text){status.dataset.state=state;statusText.textContent=text;copy.classList.toggle('copied',state==='success');copyLabel.textContent=state==='success'?'Скопійовано':'Копіювати';}
+function render(){
+  const text=source.value, converted=convert(text);
+  result.value=converted;
+  $('sourceCount').textContent=Array.from(text).length+' симв.';
+  $('resultCount').textContent=Array.from(converted).length+' симв.';
+  copy.disabled=!converted;clear.disabled=!text;
+  $('pasteTip').classList.toggle('hidden',Boolean(text));
+  setStatus('idle',text?(auto.checked?'Готово до копіювання':'Готово · автокопіювання вимкнено'):'Очікування тексту');
+}
+function legacyCopy(){
+  const active=document.activeElement;
+  const start=source.selectionStart,end=source.selectionEnd,dir=source.selectionDirection;
+  result.focus({preventScroll:true});result.select();
+  let ok=false;try{ok=document.execCommand('copy');}catch(_){}
+  if(active===source){source.focus({preventScroll:true});source.setSelectionRange(start,end,dir);}else if(active instanceof HTMLElement){active.focus({preventScroll:true});}
+  return ok;
+}
+function copyResult(expected=revision){
+  const text=result.value;if(!text||expected!==revision)return;
+  // Invoke the Clipboard API directly in the paste/click gesture when possible.
+  // Serialize later calls only if another write is still pending.
+  const task=async()=>{
+    if(expected!==revision||text!==result.value)return;
+    let ok=false;
+    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);ok=true;}}catch(_){}
+    if(expected!==revision||text!==result.value)return;
+    if(!ok)ok=legacyCopy();
+    if(expected===revision)setStatus(ok?'success':'warning',ok?'Автоматично готово до вставлення':'Не вдалося скопіювати · натисніть «Копіювати»');
+    if(ok)statusText.textContent='Скопійовано в буфер обміну';
+  };
+  const job=pending?copyQueue.then(task):task();
+  pending++;copyQueue=job.catch(()=>{}).finally(()=>{pending--;});
+}
+function update(immediate=false){clearTimeout(timer);revision++;render();if(!result.value||!auto.checked||composing)return;const current=revision;if(immediate)copyResult(current);else timer=setTimeout(()=>copyResult(current),280);}
+source.addEventListener('paste',event=>{
+  if(!event.clipboardData)return;
+  const text=event.clipboardData.getData('text/plain');
+  if(!text)return;
+  event.preventDefault();
+  source.setRangeText(text,source.selectionStart,source.selectionEnd,'end');
+  update(true);
+});
+source.addEventListener('input',()=>update(false));
+source.addEventListener('compositionstart',()=>{composing=true;clearTimeout(timer);});
+source.addEventListener('compositionend',()=>{composing=false;update(false);});
+copy.addEventListener('click',()=>{clearTimeout(timer);copyResult();});
+clear.addEventListener('click',()=>{source.value='';update();source.focus({preventScroll:true});});
+auto.addEventListener('change',()=>{clearTimeout(timer);revision++;render();if(auto.checked&&result.value)copyResult();});
+render();
+// Autofocus on desktop; mobile browsers may require a tap to show the keyboard.
+if(!matchMedia('(pointer: coarse)').matches)source.focus({preventScroll:true});
+</script>
 </body>
 </html>
